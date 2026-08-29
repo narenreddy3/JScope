@@ -1,0 +1,5 @@
+/admin
+/product/:id
+https://api.shoply.io/v2/orders
+https://api.shoply.io/v2/products/${id}
+https://api.shoply.io/v2/search?q=${q}&page=${page}&limit=20

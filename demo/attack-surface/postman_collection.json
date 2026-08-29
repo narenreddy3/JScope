@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "shopapp.js",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /v2/products/${id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.shoply.io/v2/products/${id}",
+          "host": [
+            "https://api.shoply.io"
+          ],
+          "path": [
+            "v2",
+            "products",
+            "${id}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /v2/search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.shoply.io/v2/search?q=${q}&page=${page}&limit=20",
+          "host": [
+            "https://api.shoply.io"
+          ],
+          "path": [
+            "v2",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": ""
+            },
+            {
+              "key": "page",
+              "value": ""
+            },
+            {
+              "key": "limit",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /v2/orders",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.shoply.io/v2/orders",
+          "host": [
+            "https://api.shoply.io"
+          ],
+          "path": [
+            "v2",
+            "orders"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /product/:id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "/product/:id",
+          "host": [],
+          "path": [
+            "product",
+            ":id"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /admin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "/admin",
+          "host": [],
+          "path": [
+            "admin"
+          ]
+        }
+      }
+    }
+  ]
+}

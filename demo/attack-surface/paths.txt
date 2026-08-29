@@ -1,0 +1,7 @@
+/admin
+/admin/orders
+/admin/users/:id/edit
+/product/:id
+/v2/orders
+/v2/products/${id}
+/v2/search

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JScope</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; margin:0;
+         background:Canvas; color:CanvasText; }
+  header { padding:16px 20px; border-bottom:1px solid #8884; }
+  h1 { margin:0; font-size:18px; }
+  main { padding:20px; max-width:1100px; margin:0 auto; }
+  textarea { width:100%; min-height:200px; font-family:ui-monospace,monospace;
+             font-size:12px; border:1px solid #8886; border-radius:8px; padding:10px;
+             background:Field; color:FieldText; }
+  button { background:#2563eb; color:#fff; border:none; border-radius:8px;
+           padding:9px 16px; font-size:14px; cursor:pointer; margin-top:10px; }
+  .stats { display:flex; gap:12px; margin:16px 0; flex-wrap:wrap; }
+  .stat { border:1px solid #8884; border-radius:10px; padding:10px 14px; min-width:80px; }
+  .stat .n { font-size:22px; font-weight:700; }
+  .stat .l { font-size:11px; opacity:.7; text-transform:uppercase; }
+  pre { background:#8881; padding:12px; border-radius:8px; overflow:auto; font-size:12px; }
+</style>
+</head>
+<body>
+<header><h1>JScope — local analyzer</h1></header>
+<main>
+  <p>Paste JavaScript below (offline; nothing leaves your machine).</p>
+  <textarea id="code" placeholder="// paste bundle or minified JS here"></textarea>
+  <div><button id="run">Analyze</button></div>
+  <div class="stats" id="stats"></div>
+  <pre id="out"></pre>
+</main>
+<script>
+document.getElementById('run').onclick = async function(){
+  var code = document.getElementById('code').value;
+  var res = await fetch('/api/scan', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({inputs:[{name:'pasted.js', code:code}]})
+  });
+  var data = await res.json();
+  var stats = document.getElementById('stats');
+  stats.textContent='';
+  [['endpoints','Endpoints'],['routes','Routes'],['secrets','Secrets'],
+   ['taint','Taint']].forEach(function(p){
+    var d = document.createElement('div'); d.className='stat';
+    var n = document.createElement('div'); n.className='n';
+    n.textContent = (data[p[0]]||[]).length;
+    var l = document.createElement('div'); l.className='l'; l.textContent=p[1];
+    d.appendChild(n); d.appendChild(l); stats.appendChild(d);
+  });
+  document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+};
+</script>
+</body>
+</html>
